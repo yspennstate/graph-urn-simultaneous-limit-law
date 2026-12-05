@@ -1,0 +1,803 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+\newtheorem{example}[theorem]{Example}
+
+\title[The limit law of the graph-based P\'olya urn]{The law of the limit of the graph-based P\'olya urn on balanced
+bipartite graphs}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60F05, 60G42, 05C65}
+\keywords{P\'olya urn, graph-based interaction, hypergraph, limit law, total variation, gamma distribution}
+
+\begin{abstract}
+In the graph-based P\'olya urn of Bena\"im, Benjamini, Chen and Lima, every edge of a finite graph independently adds a
+ball to one of its endpoints at each step, with probability proportional to the counts. On a connected balanced
+bipartite graph the proportions converge to a point of a segment, possibly a single point; Lima asked for its law. If
+the segment is not a point, the law is equivalent to Lebesgue measure on it. Its density is the limit of explicit
+mixtures of log-gamma densities, with total variation error at most $\sqrt{C/(k+1)}$ after $k$ steps. We find the
+exponent of the probability of lying within $\delta$ of each endpoint. The proof compares the urn with its
+one-edge-at-a-time version, whose limit law is explicit. On every finite hypergraph whose polytope of possible limits
+is not a point, the limit law is equivalent to Lebesgue measure on its relative interior.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Bena\"im, Benjamini, Chen and Lima introduced the following urn~\cite{BBCL}. Let $G$ be a finite simple graph with vertex set
+$[m]=\{1,\dots,m\}$ and $N\ge1$ edges, without isolated vertices. Vertex $i$ holds a bin with $B_i(0)\ge1$ balls, where
+$B_i(0)$ is an integer. At step $n+1$ every edge $\{i,j\}$ adds one ball to $i$ with probability
+$B_i(n)/(B_i(n)+B_j(n))$ and to $j$ otherwise. The choices of different edges at the same step are independent given
+the past, and all of them use the counts $B(n)=(B_1(n),\dots,B_m(n))$ from before the step. We consider linear
+reinforcement throughout. The vector of proportions is $x(n)=B(n)/(N_0+nN)$, where $N_0=\sum_iB_i(0)$.
+
+The graph $G$ is \emph{balanced bipartite} if its vertices split into two classes $U$ and $W$ of equal size such that
+every edge joins $U$ to $W$. For a connected graph that is not balanced bipartite, $x(n)$ converges almost surely to a
+deterministic point. For a connected balanced bipartite graph it converges almost surely to a point of a closed
+segment, which may be a single point (Example~\ref{ex:path}). These results are due to Bena\"im, Benjamini, Chen and
+Lima~\cite{BBCL}, Chen and Lucas~\cite{CL} and Lima~\cite{Lim}, as collected in~\cite[Theorem~1.3]{ABL}. Our paper~\cite[Theorem~1.1]{SPH}, a Zenodo record, proves almost sure convergence for the analogous urn
+on every finite hypergraph. It also shows that the limit lies in the relative interior of the polytope of possible
+limits, and that every count tends to infinity. The proofs below use these two facts also for graphs, and for graphs
+they come from~\cite{SPH}: the statement of~\cite[Theorem~1.3]{ABL} gives convergence to a
+point of the segment but does not exclude its endpoints. That the limit is genuinely random when the segment is not a
+point is part of Theorem~\ref{thm:graph} below; our paper~\cite[Remark~5.6]{SPH} leaves it open.
+
+The law of the limit on balanced bipartite graphs was left open by Chen and Lucas~\cite[Section~1]{CL} and by
+Lima~\cite[Question~1]{Lim}. We work with integer initial counts $B_i(0)\ge1$, as
+in~\cite{SPH}, and do not treat real initial weights. We address this question in the following sense. We describe the
+law by explicit finite approximations with a total variation bound and a convergent series, and we show that it is
+equivalent to Lebesgue measure. We also give its endpoint exponents. We do not find a closed form.
+
+To state the answer we need some notation. Let $G$ be connected and balanced bipartite with classes $U$ and $W$, and
+put $\eta_i=1$ for $i\in U$ and $\eta_i=-1$ for $i\in W$. Let $d$ be the maximum degree of $G$. Write $P$ for the
+polytope of~\cite[(4)]{SPH}, the set of maximizers of the Lyapunov function of Alves, Barros and
+Lima~\cite[Section~2.1]{ABL} on the simplex. We use it in units of balls per step, $NP=\{Nx:x\in P\}$
+(\cite[Remark~2.3]{SPH}). Fix $a\in NP$ and put
+\begin{equation}\label{eq:tpm}
+t_-=-\min_{i\in U}a_i,\qquad t_+=\min_{i\in W}a_i .
+\end{equation}
+Lemma~\ref{lem:segment} shows that $NP=\{a+t\eta:\ t_-\le t\le t_+\}$. When $t_-<t_+$, define on $(t_-,t_+)$
+\begin{equation}\label{eq:z}
+z(t)=\sum_{i=1}^m\eta_i\log\bigl(a_i+t\eta_i\bigr),\qquad z'(t)=\sum_{i=1}^m\frac1{a_i+t\eta_i}.
+\end{equation}
+This is an increasing bijection of $(t_-,t_+)$ onto $\mathbb R$ (Lemma~\ref{lem:segment}).
+
+For a vector $c=(c_1,\dots,c_m)$ of positive integers, let $\xi_1,\dots,\xi_m$ be independent with $\xi_i\sim\mathrm{Gamma}(c_i,1)$,
+and let $g_c$ be the density of $Z_c=\sum_i\eta_i\log \xi_i$. Its characteristic function is
+$\prod_i\Gamma(c_i+\mathrm i u\eta_i)/\Gamma(c_i)$. Let $p_k(c)=\Pp[B(k)=c]$ be the law of the counts after $k$ steps.
+It is given by $p_0(c)=\mathbf 1[c=B(0)]$ and the recursion
+\begin{equation}\label{eq:pk}
+p_{k+1}(c')=\sum_cp_k(c)\,w_c(c'-c),\qquad
+w_c(g)=[y^g]\prod_{\{i,j\}\in E}\frac{c_iy_i+c_jy_j}{c_i+c_j},
+\end{equation}
+where $E$ is the edge set, $y=(y_1,\dots,y_m)$ and $[y^g]$ is the coefficient of $y_1^{g_1}\cdots y_m^{g_m}$. All
+$p_k(c)$ are rational. Finally put
+\begin{equation}\label{eq:rhok}
+\rho_k(t)=z'(t)\sum_cp_k(c)\,g_c\bigl(z(t)\bigr),\qquad t_-<t<t_+,
+\end{equation}
+\begin{equation}\label{eq:eps}
+C=2N(d-1)^2,\qquad \varepsilon_k=\min\Bigl(1,\sqrt{\frac C{k+1}}\Bigr).
+\end{equation}
+
+\begin{theorem}\label{thm:graph}
+Let $G$ be a finite connected simple balanced bipartite graph, and let $B_1(0),\dots,B_m(0)\ge1$ be integers. Almost surely
+$x(n)$ converges to a point $x_\infty\in P$. If $t_-=t_+$, then $x_\infty=a/N$ almost surely. If $t_-<t_+$, define
+$t_\infty$ by $Nx_\infty=a+t_\infty\eta$. Then:
+\begin{enumerate}
+\item[(a)] Almost surely $t_-<t_\infty<t_+$. The law of $t_\infty$ has a density $\rho$ on $(t_-,t_+)$, and $\rho>0$
+almost everywhere.
+\item[(b)] Each $\rho_k$ is a probability density, and for every $k\ge0$
+\[
+\frac12\int_{t_-}^{t_+}\bigl|\rho(t)-\rho_k(t)\bigr|\,dt\le\varepsilon_k .
+\]
+Hence $\rho=\rho_1+\sum_{j\ge0}(\rho_{2^{j+1}}-\rho_{2^j})$, where the series converges absolutely in
+$L^1(t_-,t_+)$.
+\item[(c)] Let $l_+$ be the number of $i\in U$ with $a_i=-t_-$, and $l_-$ the number of $i\in W$ with $a_i=t_+$. Then
+\[
+\lim_{\delta\downarrow0}\frac{\log\Pp[t_\infty-t_-<\delta]}{\log\delta}=l_+\min_{i\in U}B_i(0),\qquad
+\lim_{\delta\downarrow0}\frac{\log\Pp[t_+-t_\infty<\delta]}{\log\delta}=l_-\min_{i\in W}B_i(0).
+\]
+\end{enumerate}
+\end{theorem}
+
+In words: the limit point is spread over the whole segment, with no atoms and positive density almost everywhere.
+Run the urn exactly for $k$ steps, then replace the rest of the run by independent gamma variables, one for each bin,
+with shapes equal to the counts reached. The resulting explicit density is within $\varepsilon_k$ of the true one in
+total variation. Near each endpoint the probability of being within $\delta$ of it is $\delta^{e+o(1)}$, with the
+exponent $e$ given in~(c).
+
+The approximations are computable. All quantities in~\eqref{eq:pk} are rational, and $g_c$ is a convolution of the
+explicit densities $e^{c y-e^y}/\Gamma(c)$ of $\log\mathrm{Gamma}(c,1)$ variables and their reflections. For every integer initial
+vector one Fourier integral suffices for each $k$ (Proposition~\ref{prop:fourier}); for unit initial counts the gamma
+factor in it has the closed form $(\pi u/\sinh\pi u)^{m/2}$. For a single edge $C=0$, and
+Theorem~\ref{thm:graph} reduces to the classical beta law (Example~\ref{ex:edge}). On the $4$-cycle, $\rho\ne\rho_0$
+for at least one initial condition (Proposition~\ref{prop:square}). So in general the gamma law of the sequential urn
+is not the answer.
+
+The same argument works on every finite hypergraph; we use the setting of~\cite{SPH}, recalled in
+Section~\ref{sec:setting}. There $V_+$ is the set of vertices that are positive somewhere on $P$, and $K_+$ is the
+space of vectors $v$ vanishing outside $V_+$ with $\sum_{i\in I}v_i=0$ for every hyperedge $I$ and $\sum_iv_i=0$. For
+$y\in(0,\infty)^m$ let $\ell(y)\in\mathbb R^m$ have entries $\log y_i$ for $i\in V_+$ and $0$ otherwise, and let
+$\Pi_{K_+}$ be the orthogonal projection onto $K_+$. By Lemma~\ref{lem:psi}, for every $\zeta\in K_+$ there is exactly one
+$x\in\mathrm{relint}\,P$ with $\Pi_{K_+}\ell(x)=\zeta$. For a vector $c$ of positive integers, let $\kappa_c$ be the law
+of the point $x$ with $\Pi_{K_+}\ell(x)=\Pi_{K_+}\ell(\xi)$, with $\xi=(\xi_1,\dots,\xi_m)$ as above. Write
+$\|\mu-\nu\|_{\mathrm{TV}}=\sup_{\mathcal A}|\mu(\mathcal A)-\nu(\mathcal A)|$ for probability measures $\mu,\nu$, the supremum being over Borel sets $\mathcal A$.
+
+\begin{theorem}\label{thm:hyper}
+Let $H$ be a finite hypergraph with nonempty hyperedges, in which every vertex lies in some hyperedge, and let
+$B_1(0),\dots,B_m(0)\ge1$ be integers. Let $x_\infty$ be the almost sure limit of the P\'olya urn on $H$, with
+independent choices, and let $\lambda_\infty$ be its law. For $k\ge0$ put $\lambda_k=\sum_cp_k(c)\kappa_c$, where
+$p_k(c)=\Pp[B(k)=c]$. Let $d$ be the maximum number of hyperedges containing a vertex, $C=(d-1)^2\sum_{I\in E}|I|$, and
+let $\varepsilon_k$ be as in~\eqref{eq:eps}. Then:
+\begin{enumerate}
+\item[(a)] $\|\lambda_\infty-\lambda_k\|_{\mathrm{TV}}\le\varepsilon_k$ for every $k\ge0$. Hence
+$\lambda_\infty=\lambda_1+\sum_{j\ge0}(\lambda_{2^{j+1}}-\lambda_{2^j})$, where the series converges absolutely in
+total variation.
+\item[(b)] If $P$ is not a point, then $\lambda_\infty$ is equivalent to Lebesgue measure on $\mathrm{relint}\,P$. In
+particular it has full support on $P$, and it gives probability zero to the relative boundary of $P$.
+\end{enumerate}
+\end{theorem}
+
+Here Lebesgue measure on $\mathrm{relint}\,P$ is the Lebesgue measure of the affine hull of $P$, whose dimension is
+$\dim K_+$. For a graph, $\sum_I|I|=2N$, so the two definitions of $C$ agree.
+
+\subsection*{What is new}
+Almost sure convergence is not new. For graphs it is due to~\cite{BBCL,CL,Lim}, and for hypergraphs it
+is~\cite[Theorem~1.1]{SPH}, which we use. The limit law under one-at-a-time updates (Theorem~\ref{thm:seq}) is the
+argument of our earlier paper~\cite[Theorem~3 and Remark~4]{Shm}. There it is given for the continuous-time
+$(W,A)$-reinforcement model with unit counts, in which the vertices of a graph choose among their edges. Here it is
+carried over to the sequential hypergraph urn with arbitrary integer counts, and we make no priority claim for it.
+The charge martingales and the law of the limit on even cycles in that continuous-time model are due to M.~Holmes and
+V.~Kleptsyn (personal communication, as recorded in~\cite{Shm}). That paper says explicitly that it does not give the
+law for the urn in which every edge moves at each step. The
+classical beta law for a single edge is not new either.
+
+As far as we know, the following is new. For the urn above, with all edges moving at once:
+\begin{itemize}
+\item the comparison with the sequential urn in relative entropy (Proposition~\ref{prop:compare});
+\item the resulting description of the law of the limit, through finite approximations with a total variation bound
+(Theorems~\ref{thm:graph}(b) and~\ref{thm:hyper}(a));
+\item its equivalence with Lebesgue measure (Theorems~\ref{thm:graph}(a) and~\ref{thm:hyper}(b));
+\item the endpoint exponents (Theorem~\ref{thm:graph}(c)).
+\end{itemize}
+Theorem~\ref{thm:hyper}(b) shows that the law of the limit is nondegenerate and has full support on $P$, which our
+paper~\cite[Remark~5.6]{SPH} left open. In particular it does so on the cube of~\cite[Section~5]{ABL}, as Alves,
+Barros and Lima expect there. All of these results rest on~\cite[Theorem~1.1(a),(b)]{SPH}
+through~(R3) in Section~\ref{sec:setting}. We do not have a closed form for $\rho$.
+
+\subsection*{Idea of the proof}
+Suppose the hyperedges move one at a time within a step, each using the current counts. Then the product
+$\prod_i\Gamma(B_i+\mathrm i\theta_i)/\Gamma(B_i)$ is a bounded martingale for every $\theta\in K_+$. This identifies the
+limit law exactly as $\kappa_{B(0)}$ (Section~\ref{sec:seq}). When all hyperedges use the counts from the start of the
+step, the two transition laws of one step differ by at most $C/(n+1)^2$ in relative entropy at step $n$, because a
+vertex can receive only a bounded number of balls in a step while its hyperedges already hold at least $n+1$ balls
+(Section~\ref{sec:compare}). The sum over $n\ge k$ is at most $2C/(k+1)$. By Pinsker's inequality, running the urn
+exactly for $k$ steps and sequentially afterwards changes the law of the whole path by at most $\varepsilon_k$ in total
+variation, and the limit law of the second process is $\lambda_k$. The same estimate, with bounded likelihood ratios,
+makes the laws of the two processes on paths mutually absolutely continuous. This transfers almost sure convergence
+from~\cite{SPH} to the sequential urn, and transfers equivalence with Lebesgue measure and the endpoint exponents from
+the sequential urn back to the urn.
+
+Section~\ref{sec:setting} recalls the setting and the results of~\cite{SPH} that we use. Section~\ref{sec:compare}
+compares the two urns, and Section~\ref{sec:seq} computes the law for the sequential urn. Section~\ref{sec:proofs}
+proves Theorems~\ref{thm:hyper} and~\ref{thm:graph}. Section~\ref{sec:examples} gives the Fourier form of $\rho_k$
+and examples, and Section~\ref{sec:num} compares $\rho_k$ with simulations. The symbols are listed in
+Appendix~\ref{app:symbols}.
+
+\section{Setting}\label{sec:setting}
+
+We use the setting and notation of~\cite{SPH}. Let $H=(V,E)$ be a finite hypergraph with $V=[m]$ and $N=|E|\ge1$
+nonempty hyperedges, in which every vertex lies in some hyperedge. Let $\mathcal I(H)$ be its $N\times m$ incidence matrix,
+and write $v_I=\sum_{i\in I}v_i$. Let $K=\{v\in\mathbb R^m:\ v_I=0\text{ for every }I\in E,\ \sum_iv_i=0\}$. Let
+$\Delta^{m-1}$ be the simplex, and let $P\subseteq\Delta^{m-1}$ be the polytope of maximizers of
+$\sum_{I\in E}\log v_I$ on $\Delta^{m-1}$~\cite[(4) and Lemma~2.1(d)]{SPH}. Let $V_+$ be the set of $i$ with $x_i>0$ for
+some $x\in P$, and let
+\[
+K_+=\{v\in K:\ v_i=0\text{ for }i\notin V_+\}.
+\]
+For $i\in V$ let $E_i=\{I\in E:i\in I\}$, $d_i=|E_i|$ and $d=\max_id_i$. We use the following results of~\cite{SPH}.
+\begin{enumerate}
+\item[(R1)] $P=\Delta^{m-1}\cap(w+K)$ for every $w\in P$~\cite[Lemma~2.1(d)]{SPH}.
+\item[(R2)] There is $a^0\in P$ with $a^0_i>0$ for every $i\in V_+$, and
+$\mathrm{relint}\,P=\{x\in P:\ x_i>0\text{ for }i\in V_+\}$. The affine hull of $P$ is
+$\{x:\ \mathcal I(H)x=\mathcal I(H)a^0,\ \sum_ix_i=1,\ x_i=0\text{ for }i\notin V_+\}$~\cite[Lemma~2.4 and its
+proof]{SPH}. Its space of directions is $K_+$, so $\mathrm{relint}\,P$ is an open subset of $a^0+K_+$ and
+$\dim P=\dim K_+$.
+\item[(R3)] Let $x(n)$ be any process in which at each step every hyperedge $I$ adds a ball to one of its vertices,
+choosing $i\in I$ with conditional probability $B_i(n)/B_I(n)$ given the past, with any dependence between
+hyperedges. Then almost surely $x(n)$ converges to a point $x_\infty\in\mathrm{relint}\,P$, and
+$\log B_i(n)/\log n\to q_i$ for every $i$~\cite[Theorem~1.1(a),(b)]{SPH}. Here
+$q_i=N^{-1}\sum_{I\in E_i}1/\sigma_I\ge1/N$, since the hyperedge sums $\sigma_I$ of points of $P$ are at most
+$1$~\cite[Lemma~2.1(b)]{SPH}. In particular $B_i(n)\to\infty$ for every $i$.
+\item[(R4)] If $\zeta\in K$, then at most one $y\in\mathrm{relint}\,P$ satisfies $v\cdot\ell(y)=v\cdot\zeta$ for all $v\in K_+$~\cite[Lemma~5.3]{SPH}.
+\item[(R5)] If $H$ is a connected graph, then $K=\{0\}$ unless $H$ is balanced bipartite, and then $K$ is spanned by
+$\eta=\mathbf 1_U-\mathbf 1_W$~\cite[Remark~6.5]{SPH}.
+\end{enumerate}
+In~(R4), $v\cdot\ell(y)=\sum_{i\in V_+}v_i\log y_i$, as in~\cite{SPH}.
+
+\subsection*{Three urns}
+A \emph{choice vector} is a vector $\omega=(\omega(I))_{I\in E}$ with $\omega(I)\in I$; let $\Omega_1$ be the finite set of
+choice vectors. A path is a sequence $(\omega_n)_{n\ge1}$ in $\Omega_1$. The counts are $B_i(n)=B_i(0)+\#\{(r,I):
+r\le n,\ \omega_r(I)=i\}$, and $\mathcal F_n$ is generated by $\omega_1,\dots,\omega_n$. Let $\mathcal F_\infty$ be
+generated by all $\mathcal F_n$. For a vector $b$ of positive integers, define two laws on $\Omega_1$:
+\begin{itemize}
+\item $\mu_b(\omega)=\prod_{I\in E}b_{\omega(I)}/b_I$. The hyperedges choose independently, with the counts $b$.
+\item $\nu_b$ is defined using a fixed ordering $I_1,\dots,I_N$ of $E$. For $s=1,\dots,N$ in turn, $I_s$ chooses
+$i\in I_s$ with probability $(b_i+h^{(s)}_i)/(b_{I_s}+h^{(s)}_{I_s})$, where $h^{(s)}_i=\#\{r<s:\ \omega(I_r)=i\}$.
+The hyperedges choose one at a time, with the current counts.
+\end{itemize}
+Let $\Pp^{f}$ be the law on paths for which $\omega_{n+1}$ has conditional law $\mu_{B(n)}$ given $\mathcal F_n$, for every $n$; this
+is the P\'olya urn on $H$ of~\cite{ABL,SPH}. Let $\mathbb Q$ be the law for which it has conditional law $\nu_{B(n)}$;
+this is the \emph{sequential urn}. For $k\ge0$, let $\Pp^{(k)}$ be the law with conditional law $\mu_{B(n)}$ for $n<k$
+and $\nu_{B(n)}$ for $n\ge k$. So $\Pp^{(0)}=\mathbb Q$. When the initial counts must be shown, we write
+$\Pp^f_b$, $\mathbb Q_b$ and $\Pp^{(k)}_b$. Under all three laws every step adds $N$ balls, so
+$x(n)=B(n)/(N_0+nN)$, and
+\begin{equation}\label{eq:rowsum}
+B_I(n)\ge B_I(0)+n\ge n+1\qquad\text{for every }I\in E\text{ and }n\ge0,
+\end{equation}
+since $I$ adds a ball to one of its own vertices at every step. Let $x_\infty=\lim_nx(n)$ where the limit exists, and
+let $x_\infty$ be a fixed chosen point of $P$ otherwise. This is an $\mathcal F_\infty$-measurable map.
+
+\section{Comparison of the two urns}\label{sec:compare}
+
+Write $D(\mu\|\nu)=\sum_\omega\mu(\omega)\log(\mu(\omega)/\nu(\omega))$ for the relative entropy, and put
+$C=(d-1)^2\sum_{I\in E}|I|$.
+
+\begin{lemma}\label{lem:onestep}
+Let $b$ be a vector of positive integers with $b_I\ge\varsigma$ for every $I\in E$, where $\varsigma\ge1$. Then:
+\begin{enumerate}
+\item[(i)] $\mu_b(\omega)>0$ and $\nu_b(\omega)>0$ for every $\omega\in\Omega_1$, and $\beta^{-1}\le\mu_b(\omega)/\nu_b(\omega)\le\beta$ with
+$\beta=(1+N)^N$;
+\item[(ii)] $D(\mu_b\|\nu_b)\le C/\varsigma^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $\omega$ and $s$. Write $J=I_s$, $S=b_J$, $h_i=h^{(s)}_i$ and $\bar h=h^{(s)}_J$. Let $p_i=b_i/S$ be the
+probability that $J$ chooses $i\in J$ under $\mu_b$, and $\tilde p_i=(b_i+h_i)/(S+\bar h)$ the probability under $\nu_b$ given
+the earlier choices. All $p_i$ and $\tilde p_i$ are positive.
+
+(i) We have $p_i/\tilde p_i=(1+\bar h/S)/(1+h_i/b_i)$. Here $\bar h\le s-1\le N-1$, and $h_i\le d_i-1\le N-1$, because only
+earlier hyperedges containing $i$, all different from $J$, contribute to $h_i$. Since $b_i\ge1$ and $S\ge1$, the ratio
+lies in $[1/(1+N),1+N]$. Both $\mu_b(\omega)$ and $\nu_b(\omega)$ are products of $N$ such factors, one for each $s$.
+
+(ii) Write $\omega_{<s}=(\omega(I_1),\dots,\omega(I_{s-1}))$. By~(i), $\log(\mu_b(\omega)/\nu_b(\omega))$ is the sum over
+$s$ of $\log(p_{\omega(I_s)}/\tilde p_{\omega(I_s)})$, where $\tilde p$ depends on $\omega_{<s}$. Under $\mu_b$ the choice of
+$I_s$ is independent of $\omega_{<s}$ and has law $p$. So taking the expectation under $\mu_b$, first conditionally on
+$\omega_{<s}$, gives
+\[
+D(\mu_b\|\nu_b)=\sum_{s=1}^N\mathbb E_{\mu_b}\bigl[D(p\|\tilde p)\bigr].
+\]
+Since $\log u\le u-1$, we have $D(p\|\tilde p)\le\sum_i(p_i-\tilde p_i)^2/\tilde p_i$. Put $\alpha_i=h_i/b_i\ge0$ and
+$\bar\alpha=\sum_{i\in J}p_i\alpha_i=\bar h/S$. Then $\tilde p_i=p_i(1+\alpha_i)/(1+\bar\alpha)$ and
+$p_i-\tilde p_i=p_i(\bar\alpha-\alpha_i)/(1+\bar\alpha)$, so
+\[
+\sum_{i\in J}\frac{(p_i-\tilde p_i)^2}{\tilde p_i}=\sum_{i\in J}p_i\frac{(\alpha_i-\bar\alpha)^2}{(1+\bar\alpha)(1+\alpha_i)}
+\le\sum_{i\in J}p_i(\alpha_i-\bar\alpha)^2\le\sum_{i\in J}p_i\alpha_i^2=\sum_{i\in J}\frac{h_i^2}{S\,b_i}.
+\]
+The middle inequality uses that a variance is at most the second moment. For $i\in J$, at most $d-1$ of the earlier
+hyperedges contain $i$, and under $\mu_b$ each of them chooses $i$ with probability $b_i/b_I\le b_i/\varsigma$. So
+$\mathbb E_{\mu_b}h_i\le(d-1)b_i/\varsigma$, and since $h_i\le d-1$, also $\mathbb E_{\mu_b}h_i^2\le(d-1)^2b_i/\varsigma$. With
+$S\ge\varsigma$ this gives $\mathbb E_{\mu_b}[h_i^2/(Sb_i)]\le(d-1)^2/\varsigma^2$. Summing over $i\in J$ and over $s$
+gives $D(\mu_b\|\nu_b)\le(d-1)^2\sum_s|I_s|/\varsigma^2=C/\varsigma^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:moments}
+For every real $\gamma$ there is a constant $c_\gamma$, depending only on $\gamma$ and $N$, such that for every $b$ as in
+Lemma~\ref{lem:onestep}, with $R=\mu_b/\nu_b$,
+\[
+\mathbb E_{\nu_b}\bigl[R^\gamma\bigr]\le1+c_\gamma D(\mu_b\|\nu_b).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\chi(u)=u\log u-u+1\ge0$ and $\phi_\gamma(u)=u^\gamma-1-\gamma(u-1)$. Both are smooth on $(0,\infty)$ and vanish at
+$u=1$ together with their first derivatives. Also $\chi''(1)=1$, and $\chi>0$ on $(0,\infty)\setminus\{1\}$. So
+$\phi_\gamma/\chi$ extends continuously to the compact interval $[\beta^{-1},\beta]$; let $c_\gamma\ge0$ be the maximum of its
+positive part there. By Lemma~\ref{lem:onestep}(i), $R$ takes values in $[\beta^{-1},\beta]$, and $\mathbb E_{\nu_b}R=1$. Hence
+$\mathbb E_{\nu_b}R^\gamma-1=\mathbb E_{\nu_b}\phi_\gamma(R)\le c_\gamma\mathbb E_{\nu_b}\chi(R)=c_\gamma\mathbb E_{\nu_b}[R\log R]=c_\gamma D(\mu_b\|\nu_b)$.
+\end{proof}
+
+\begin{proposition}\label{prop:compare}
+Let $B(0)\ge1$ be integer and $k\ge0$. Then:
+\begin{enumerate}
+\item[(i)] $|\Pp^f(\mathcal A)-\Pp^{(k)}(\mathcal A)|\le\varepsilon_k$ for every $\mathcal A\in\mathcal F_\infty$.
+\item[(ii)] $\Pp^f$ and $\Pp^{(k)}$ are mutually absolutely continuous on $\mathcal F_\infty$. The density
+$L=d\Pp^f/d\Pp^{(k)}$ satisfies $\mathbb E_{\Pp^{(k)}}[L^\gamma]<\infty$ for every real $\gamma$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Fix $M>k$. The two laws restricted to $\mathcal F_M$ have the same transitions before step $k$. So the logarithm of
+the density of $\Pp^f$ with respect to $\Pp^{(k)}$ on $\mathcal F_M$ is $\sum_{n=k}^{M-1}\log(\mu_{B(n)}(\omega_{n+1})/\nu_{B(n)}(\omega_{n+1}))$.
+Under $\Pp^f$, given $\mathcal F_n$, the choice vector $\omega_{n+1}$ has law $\mu_{B(n)}$. Taking expectations
+conditionally on $\mathcal F_n$, and using~\eqref{eq:rowsum} and Lemma~\ref{lem:onestep}(ii) with $\varsigma=n+1$, we get
+\[
+D\bigl(\Pp^f|_{\mathcal F_M}\big\|\Pp^{(k)}|_{\mathcal F_M}\bigr)=\sum_{n=k}^{M-1}\mathbb E_{\Pp^f}\bigl[D(\mu_{B(n)}\|\nu_{B(n)})\bigr]
+\le\sum_{n\ge k}\frac C{(n+1)^2}\le\frac C{(k+1)^2}+\frac C{k+1}\le\frac{2C}{k+1}.
+\]
+Pinsker's inequality, $\sup_{\mathcal A}|\mu(\mathcal A)-\nu(\mathcal A)|\le\sqrt{D(\mu\|\nu)/2}$ with natural logarithms,
+gives $|\Pp^f(\mathcal A)-\Pp^{(k)}(\mathcal A)|\le\sqrt{C/(k+1)}$ for $\mathcal A\in\mathcal F_M$, and the bound $1$ is
+trivial. The union of the $\mathcal F_M$ is an algebra generating $\mathcal F_\infty$. So every
+$\mathcal A\in\mathcal F_\infty$ can be approximated by sets $\mathcal A'$ in this algebra with
+$(\Pp^f+\Pp^{(k)})(\mathcal A\triangle\mathcal A')$ arbitrarily small, and~(i) follows.
+
+(ii) For $n\ge k$ put $R_n=\mu_{B(n)}(\omega_{n+1})/\nu_{B(n)}(\omega_{n+1})$, and for $M\ge k$ put $L_M=\prod_{n=k}^{M-1}R_n$.
+By Lemma~\ref{lem:onestep}(i), $L_M$ is the density of $\Pp^f$ with respect to $\Pp^{(k)}$ on $\mathcal F_M$. It is a
+positive $\Pp^{(k)}$-martingale. By Lemma~\ref{lem:moments}, Lemma~\ref{lem:onestep}(ii) and~\eqref{eq:rowsum},
+$\mathbb E_{\Pp^{(k)}}[R_n^\gamma\mid\mathcal F_n]\le1+c_\gamma C/(n+1)^2$. Hence, by induction on $M$,
+\[
+\mathbb E_{\Pp^{(k)}}\bigl[L_M^\gamma\bigr]\le\Upsilon_\gamma:=\prod_{n\ge0}\Bigl(1+\frac{c_\gamma C}{(n+1)^2}\Bigr)<\infty .
+\]
+With $\gamma=2$ the martingale $(L_M)$ is bounded in $L^2$, hence uniformly integrable. It converges almost surely and
+in $L^1$ to a limit $L$ with $\mathbb E[L\mid\mathcal F_M]=L_M$. So $\Pp^f(\mathcal A)=\mathbb E_{\Pp^{(k)}}[L\mathbf 1_{\mathcal A}]$ for
+$\mathcal A\in\bigcup_M\mathcal F_M$, and hence for $\mathcal A\in\mathcal F_\infty$. By Fatou's lemma,
+$\mathbb E_{\Pp^{(k)}}[L^\gamma]\le\Upsilon_\gamma$ for every real $\gamma$. With $\gamma=-1$ this gives $L>0$ almost
+surely under $\Pp^{(k)}$, so $\Pp^{(k)}\ll\Pp^f$.
+\end{proof}
+
+\begin{corollary}\label{cor:conv}
+For every $k\ge0$, including $k=0$ (the sequential urn), almost surely under $\Pp^{(k)}$ the proportions $x(n)$
+converge to a point $x_\infty\in\mathrm{relint}\,P$, and $B_i(n)\to\infty$ for every $i$.
+\end{corollary}
+
+\begin{proof}
+Under $\Pp^f$ the conditional probability that $I$ chooses $i$ is $B_i(n)/B_I(n)$, so~(R3) applies. The event in the
+statement is in $\mathcal F_\infty$, and by Proposition~\ref{prop:compare}(ii) it has probability one under $\Pp^{(k)}$ as
+well.
+\end{proof}
+
+The sequential urn does not satisfy the hypothesis of~(R3) directly, because the conditional probability that $I_s$
+chooses $i$ given $\mathcal F_n$ is not $B_i(n)/B_I(n)$ in general. This is why we transfer~(R3) through
+Proposition~\ref{prop:compare}.
+
+\section{The sequential urn}\label{sec:seq}
+
+\begin{lemma}\label{lem:psi}
+The map $\Psi(x)=\Pi_{K_+}\ell(x)$ is a smooth bijection of $\mathrm{relint}\,P$ onto $K_+$ with smooth inverse.
+\end{lemma}
+
+\begin{proof}
+If $K_+=\{0\}$, then $P$ is a point by~(R2) and there is nothing to prove. Otherwise, $\mathrm{relint}\,P$ is an open
+subset of the affine space $a^0+K_+$ by~(R2), and $\Psi$ is smooth on it. Injectivity: for $v\in K_+$,
+$v\cdot\Psi(x)=v\cdot\ell(x)$, so this is~(R4) with $\zeta=\Psi(x)$. Surjectivity: let $\zeta\in K_+$, and minimize
+\[
+\Phi(x)=\sum_{i\in V_+}x_i(\log x_i-1)-\zeta\cdot x
+\]
+over the compact set $P$, with $0\log0=0$. The function $\Phi$ is continuous. It is strictly convex on $P$, because
+points of $P$ vanish outside $V_+$. So it has a unique minimizer $x^*$. Suppose $x^*_j=0$ for some $j\in V_+$, and put
+$x^\epsilon=x^*+\epsilon(a^0-x^*)\in P$. Each coordinate $i\in V_+$ with $x^*_i=0$ contributes
+$\epsilon a^0_i(\log(\epsilon a^0_i)-1)$, whose derivative tends to $-\infty$ as $\epsilon\downarrow0$. The other terms
+have bounded derivatives near $\epsilon=0$. So $\Phi(x^\epsilon)<\Phi(x^*)$ for small $\epsilon>0$, which is a
+contradiction. Hence $x^*\in\mathrm{relint}\,P$ by~(R2). It is an interior minimum in $a^0+K_+$, so for $v\in K_+$,
+$0=\frac{d}{d\epsilon}\Phi(x^*+\epsilon v)|_{\epsilon=0}=v\cdot\ell(x^*)-v\cdot\zeta$. That is, $\Psi(x^*)=\zeta$.
+Inverse: for $v\in K_+$ the derivative is $D\Psi(x)v=\Pi_{K_+}(v_i/x_i)_{i\in V_+}$, extended by $0$, and
+$v\cdot D\Psi(x)v=\sum_{i\in V_+}v_i^2/x_i>0$ for $v\ne0$. So $D\Psi(x)$ is invertible, and the inverse function
+theorem gives a smooth inverse.
+\end{proof}
+
+This is the argument of~\cite[Remark~4]{Shm}, there for vertex sums of a graph.
+
+\begin{theorem}\label{thm:seq}
+Let $c$ be a vector of positive integers. Under the sequential urn $\mathbb Q_c$, with any fixed ordering of $E$,
+$x_\infty$ has law $\kappa_c$. Equivalently, $\Psi(x_\infty)$ has the law of $\Pi_{K_+}\ell(\xi)$, where the $\xi_i$ are
+independent with $\xi_i\sim\mathrm{Gamma}(c_i,1)$.
+\end{theorem}
+
+\begin{proof}
+For $\theta\in K_+$ and a vector $b$ of positive integers put
+\[
+F_\theta(b)=\prod_{i=1}^m\frac{\Gamma(b_i+\mathrm i\theta_i)}{\Gamma(b_i)} .
+\]
+Factors with $i\notin V_+$ equal $1$. Since $|\Gamma(x+\mathrm iy)|\le\Gamma(x)$ for $x>0$, we have $|F_\theta|\le1$.
+Increasing $b_j$ by one multiplies $F_\theta(b)$ by $1+\mathrm i\theta_j/b_j$. Consider one move of the sequential urn,
+in which a hyperedge $J$ adds a ball with the current counts $b$. The conditional expectation of the factor is
+\[
+\sum_{j\in J}\frac{b_j}{b_J}\Bigl(1+\frac{\mathrm i\theta_j}{b_j}\Bigr)=1+\frac{\mathrm i\theta_J}{b_J}=1,
+\]
+since $\theta\in K$. So $F_\theta$, evaluated at the counts after each move, is a bounded martingale, and
+$\mathbb E_{\mathbb Q_c}F_\theta(B(n))=F_\theta(c)$ for every $n$. By Corollary~\ref{cor:conv}, almost surely $B_i(n)\to\infty$
+for every $i$ and $x(n)\to x_\infty\in\mathrm{relint}\,P$. As $b\to\infty$, $\Gamma(b+\mathrm iy)/\Gamma(b)=b^{\mathrm iy}(1+o(1))$.
+Hence $F_\theta(B(n))-\exp(\mathrm i\theta\cdot\ell(B(n)))\to0$. Since $\sum_i\theta_i=0$, we have
+$\theta\cdot\ell(B(n))=\theta\cdot\ell(x(n))$, and this tends to $\theta\cdot\ell(x_\infty)=\theta\cdot\Psi(x_\infty)$,
+because $x_\infty$ is positive on $V_+$. By bounded convergence,
+\[
+\mathbb E_{\mathbb Q_c}\,e^{\mathrm i\theta\cdot\Psi(x_\infty)}=F_\theta(c)=\mathbb E\prod_i\xi_i^{\mathrm i\theta_i}
+=\mathbb E\,e^{\mathrm i\theta\cdot\ell(\xi)}=\mathbb E\,e^{\mathrm i\theta\cdot\Pi_{K_+}\ell(\xi)},
+\]
+using $\mathbb E\xi_i^{\mathrm i\theta_i}=\Gamma(c_i+\mathrm i\theta_i)/\Gamma(c_i)$. Two random vectors in $K_+$ with the same
+characteristic function on $K_+$ have the same law. By Lemma~\ref{lem:psi}, $x_\infty=\Psi^{-1}(\Psi(x_\infty))$ has law
+$\kappa_c$.
+\end{proof}
+
+\begin{lemma}\label{lem:leb}
+If $P$ is not a point, then every $\kappa_c$ is equivalent to Lebesgue measure on $\mathrm{relint}\,P$.
+\end{lemma}
+
+\begin{proof}
+The vector $(\log \xi_i)_{i\in V_+}$ has the positive density $\prod_{i\in V_+}e^{c_iy_i-e^{y_i}}/\Gamma(c_i)$ on
+$\mathbb R^{V_+}$. Regard $K_+$ as a subspace of $\mathbb R^{V_+}$ and decompose $\mathbb R^{V_+}=K_+\oplus K_+^\perp$. By
+Fubini's theorem the projection $\Pi_{K_+}\ell(\xi)$ has a density on $K_+$ that is positive everywhere. So its law is
+equivalent to Lebesgue measure on $K_+$. The map $\Psi^{-1}$ is a diffeomorphism of $K_+$ onto the open subset
+$\mathrm{relint}\,P$ of $a^0+K_+$ (Lemma~\ref{lem:psi}). Diffeomorphisms map Lebesgue null sets to Lebesgue null sets.
+\end{proof}
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hyper}]
+Fix $k\ge0$. Under $\Pp^{(k)}$, given $\mathcal F_k$, the path after step $k$ is the sequential urn started at $B(k)$.
+Its proportions are $B(k+n)/(N_0+kN+nN)$, which are the proportions $x(k+n)$. By Theorem~\ref{thm:seq}, the conditional law
+of $x_\infty$ given $\mathcal F_k$ is $\kappa_{B(k)}$. The first $k$ steps of $\Pp^{(k)}$ have the law of the urn, so
+$\Pp^{(k)}[B(k)=c]=p_k(c)$, and the law of $x_\infty$ under $\Pp^{(k)}$ is $\lambda_k$. The map $x_\infty$ is
+$\mathcal F_\infty$-measurable, so Proposition~\ref{prop:compare}(i) gives
+$\|\lambda_\infty-\lambda_k\|_{\mathrm{TV}}\le\varepsilon_k$. Hence
+$\|\lambda_{2^{j+1}}-\lambda_{2^j}\|_{\mathrm{TV}}\le\varepsilon_{2^{j+1}}+\varepsilon_{2^j}\le2\sqrt C\,2^{-j/2}$. This is
+summable, and the partial sums $\lambda_1+\sum_{j<J}(\lambda_{2^{j+1}}-\lambda_{2^j})=\lambda_{2^J}$ tend to $\lambda_\infty$.
+This proves~(a).
+
+For~(b), Proposition~\ref{prop:compare}(ii) with $k=0$ shows that a set $\{x_\infty\in\mathcal A\}$ is null under $\Pp^f$ if and only if it is null
+under $\mathbb Q$. So $\lambda_\infty$ is equivalent to $\lambda_0=\kappa_{B(0)}$, and Lemma~\ref{lem:leb} applies. Full
+support follows, and the relative boundary of the convex set $P$ is a Lebesgue null set of its affine hull.
+\end{proof}
+
+\begin{lemma}\label{lem:segment}
+Let $G$ be a connected balanced bipartite graph, $a\in NP$, and $t_\pm$ as in~\eqref{eq:tpm}. Then
+$NP=\{a+t\eta:\ t_-\le t\le t_+\}$. If $t_-<t_+$, then $V_+=V$, $K_+=K=\mathbb R\eta$, and $\mathrm{relint}\,P$ consists
+of the points $(a+t\eta)/N$ with $t_-<t<t_+$. Moreover, $z$ in~\eqref{eq:z} is an increasing bijection of $(t_-,t_+)$
+onto $\mathbb R$, and $\eta\cdot\ell(x)=z(t)$ for $x=(a+t\eta)/N$.
+\end{lemma}
+
+\begin{proof}
+By~(R1) and~(R5), $NP=\{a+t\eta:\ a+t\eta\ge0\}$; the coordinate sum is automatically $N$, since $\sum_i\eta_i=0$. For
+$i\in U$ the condition is $t\ge-a_i$, and for $i\in W$ it is $t\le a_i$. If $t_-<t<t_+$, then every coordinate of
+$a+t\eta$ is positive. So $V_+=V$ and $K_+=K$, and these points form $\mathrm{relint}\,P$ by~(R2). Further,
+$z'(t)=\sum_i\eta_i^2/(a_i+t\eta_i)>0$. As $t\downarrow t_-$, the coordinates $i\in U$ with $a_i=-t_-$ tend to $0$,
+and there is at least one of them. They contribute $+\log$ terms tending to $-\infty$, while all other terms stay
+bounded. So $z\to-\infty$, and similarly $z\to+\infty$ as $t\uparrow t_+$. Finally,
+$\eta\cdot\ell(x)=z(t)-(\log N)\sum_i\eta_i=z(t)$.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+Let $c$ be a vector of positive integers, let $Z_c=\sum_i\eta_i\log \xi_i$ as in Section~\ref{sec:intro}, and let
+$c_U=\min_{i\in U}c_i$. Then $u^{-1}\log\Pp[Z_c<-u]\to-c_U$ as $u\to\infty$. By symmetry,
+$u^{-1}\log\Pp[Z_c>u]\to-\min_{i\in W}c_i$.
+\end{lemma}
+
+\begin{proof}
+For $0<s<c_U$ we have $\mathbb E\,e^{-sZ_c}=\prod_{i\in U}\Gamma(c_i-s)/\Gamma(c_i)\prod_{i\in W}\Gamma(c_i+s)/\Gamma(c_i)<\infty$,
+so Markov's inequality gives $\limsup_uu^{-1}\log\Pp[Z_c<-u]\le-s$. For the lower bound, pick $i^*\in U$ with
+$c_{i^*}=c_U$. On the event that $\xi_j\in[1,2]$ for every $j\ne i^*$ and $\xi_{i^*}<2^{-m}e^{-u}$, we have
+$Z_c<-u$. For $0<y\le1$, $\Pp[\xi_{i^*}<y]\ge e^{-1}y^{c_U}/(c_U\Gamma(c_U))$, so the event has probability at least a
+positive constant times $e^{-c_Uu}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+Convergence is~(R3). If $t_-=t_+$, then $P=\{a/N\}$ by Lemma~\ref{lem:segment}. Suppose now that $t_-<t_+$. By
+Lemma~\ref{lem:segment}, $x\mapsto t$, defined by $Nx=a+t\eta$, is a bijection of $\mathrm{relint}\,P$ onto
+$(t_-,t_+)$, and $\eta\cdot\Psi(x)=\eta\cdot\ell(x)=z(t)$. Under $\kappa_c$, Theorem~\ref{thm:seq} shows that $z(t)$
+has the law of $\eta\cdot\Pi_{K}\ell(\xi)=\eta\cdot\ell(\xi)=Z_c$. Since $z$ is an increasing $C^1$ bijection onto
+$\mathbb R$, the image of $\kappa_c$ in the variable $t$ has density $z'(t)g_c(z(t))$. So the image of $\lambda_k$ has
+density $\rho_k$, which is therefore a probability density.
+
+(a) By~(R3), $x_\infty\in\mathrm{relint}\,P$, so $t_-<t_\infty<t_+$. By Theorem~\ref{thm:hyper}(b) and
+Lemma~\ref{lem:segment}, the law of $t_\infty$ is equivalent to Lebesgue measure on $(t_-,t_+)$. So it has a density
+$\rho$, and $\{\rho=0\}$ is a Lebesgue null set.
+
+(b) The map $x\mapsto t$ is a bijection, so $\frac12\int|\rho-\rho_k|\,dt=\|\lambda_\infty-\lambda_k\|_{\mathrm{TV}}\le\varepsilon_k$ by
+Theorem~\ref{thm:hyper}(a), with $C=(d-1)^2\cdot2N$. The series converges as in that proof.
+
+(c) Let $\mathcal E_\delta=\{t_\infty-t_-<\delta\}$, and $c=B(0)$. As $\delta\downarrow0$, the terms of $z(t_-+\delta)$ with
+$i\in U$ and $a_i=-t_-$ equal $\log\delta$, and all other terms converge to finite limits. So
+$z(t_-+\delta)=l_+\log\delta+O(1)$. Under $\mathbb Q_c$, $z(t_\infty)$ has the law of $Z_c$ by the first paragraph, and
+$\mathcal E_\delta=\{z(t_\infty)<z(t_-+\delta)\}$. So Lemma~\ref{lem:tail} gives
+$\log\mathbb Q_c(\mathcal E_\delta)/\log\delta\to l_+c_U=:e$. Let $L=d\Pp^f/d\mathbb Q_c$, as in Proposition~\ref{prop:compare}(ii)
+with $k=0$, and let $1<p<\infty$. By H\"older's inequality,
+\begin{gather*}
+\Pp^f(\mathcal E_\delta)=\mathbb E_{\mathbb Q_c}[L\mathbf 1_{\mathcal E_\delta}]\le\|L\|_{L^p(\mathbb Q_c)}\,\mathbb Q_c(\mathcal E_\delta)^{1-1/p},\\
+\mathbb Q_c(\mathcal E_\delta)=\mathbb E_{\Pp^f}[L^{-1}\mathbf 1_{\mathcal E_\delta}]\le\|L^{-1}\|_{L^p(\Pp^f)}\,\Pp^f(\mathcal E_\delta)^{1-1/p},
+\end{gather*}
+and both norms are finite, since $\mathbb E_{\Pp^f}L^{-p}=\mathbb E_{\mathbb Q_c}L^{1-p}$. Take logarithms and divide by
+$\log\delta<0$. This gives
+$\liminf_{\delta}\log\Pp^f(\mathcal E_\delta)/\log\delta\ge(1-1/p)e$ and
+$\limsup_\delta\log\Pp^f(\mathcal E_\delta)/\log\delta\le e/(1-1/p)$. Let $p\to\infty$. The other endpoint is the same with $U$ and
+$W$ exchanged.
+\end{proof}
+
+\begin{remark}\label{rem:dependent}
+Theorem~\ref{thm:hyper} uses the independence of the choices in a step, through the chain rule in
+Lemma~\ref{lem:onestep}(ii). The convergence result~(R3) does not need it, and the law of the limit does depend on it.
+On an even cycle with equal initial counts, choose one of the two cyclic orientations with probability $\frac12$ at each
+step, and let every edge give its ball to its head. Each edge then chooses each endpoint with probability $\frac12$,
+which is $B_i(n)/B_I(n)$, because every vertex gains exactly one ball and the counts stay equal. So~(R3) applies, but
+$x_\infty$ is the uniform point, deterministically.
+\end{remark}
+
+\section{Formulas and examples}\label{sec:examples}
+
+\begin{proposition}\label{prop:fourier}
+In the setting of Theorem~\ref{thm:graph} with $t_-<t_+$, put
+\[
+A_k(X)=\sum_cp_k(c)\prod_{i=1}^m\prod_{j=B_i(0)}^{c_i-1}\Bigl(1+\frac{\eta_iX}j\Bigr).
+\]
+This is a polynomial with rational coefficients. The characteristic function of $z(t)$ under the density $\rho_k$ is
+\[
+u\mapsto A_k(\mathrm iu)\prod_{i=1}^m\frac{\Gamma(B_i(0)+\mathrm i u\eta_i)}{\Gamma(B_i(0))}.
+\]
+If $B_i(0)=1$ for every $i$, the product equals $(\pi u/\sinh\pi u)^{m/2}$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:rhok}, under $\rho_k$ the variable $z(t)$ has the mixture law $\sum_cp_k(c)\,\mathcal L(Z_c)$. Its characteristic
+function is $\sum_cp_k(c)\prod_i\Gamma(c_i+\mathrm iu\eta_i)/\Gamma(c_i)$. Apply $\Gamma(x+1)=x\Gamma(x)$ to each factor
+$c_i-B_i(0)$ times. For unit counts, $|U|=|W|=m/2$ and $\Gamma(1+\mathrm iu)\Gamma(1-\mathrm iu)=\pi u/\sinh\pi u$.
+\end{proof}
+
+\begin{example}[A single edge]\label{ex:edge}
+Let $G$ be one edge, with $U=\{1\}$, $W=\{2\}$. Then $N=d=1$, so $C=0$, $\varepsilon_k=0$ and $\rho=\rho_0$. Here $NP$
+is the segment of the points $(s,1-s)$, $0\le s\le1$, and $x_{\infty,1}=\xi_1/(\xi_1+\xi_2)$ has the beta law with parameters
+$B_1(0)$ and $B_2(0)$. This is the classical P\'olya urn~\cite[Theorem~2.1]{Pem}. Indeed, with one hyperedge the
+two urns coincide, $\mu_b=\nu_b$.
+\end{example}
+
+\begin{example}[The square]\label{ex:square}
+Let $G$ be the $4$-cycle $1,2,3,4$, which is $K_{2,2}$, with $U=\{1,3\}$ and $W=\{2,4\}$. Then $N=m=4$, $d=2$ and $C=8$.
+The point $w=(\frac14,\frac14,\frac14,\frac14)$ has $w_I=\frac12$ for every edge $I$ and
+$N^{-1}\sum_{I\ni i}1/w_I=1$ for every $i$, so $w\in P$ by~\cite[Lemma~2.1(f)]{SPH}. Hence $a=Nw=(1,1,1,1)\in NP$,
+$t_\pm=\pm1$ and
+\[
+z(t)=2\log\frac{1+t}{1-t},\qquad l_+=l_-=2 .
+\]
+With unit initial counts the two endpoint exponents in Theorem~\ref{thm:graph}(c) both equal $2$. The law $\rho_0$ is
+the law $\kappa_{(1,1,1,1)}$ of the sequential urn. In the variable $z$ its characteristic function is
+$(\pi u/\sinh\pi u)^2$, the law of the sum of two independent standard logistic variables. This is the characteristic
+function of~\cite[Corollary~7]{Shm} for the $4$-cycle in the continuous-time model of that paper. That law on even
+cycles is due to M.~Holmes and V.~Kleptsyn (personal communication, as recorded in~\cite{Shm}).
+\end{example}
+
+\begin{proposition}\label{prop:square}
+On the square with unit initial counts, $A_1(\mathrm i)=\frac32$.
+Consequently there is a vector $b$, equal to $(1,1,1,1)$ or reachable from it in one step, such that the law of
+$x_\infty$ under $\Pp^f_b$ is not $\kappa_b$.
+\end{proposition}
+
+\begin{proof}
+After one step from unit counts each vertex has gained $g_i\in\{0,1,2\}$ balls, with $\sum_ig_i=4$. Each of the $2^4$
+choice vectors has probability $1/16$; they give $15$ distinct count vectors. The value of
+$\prod_i\prod_{j=1}^{g_i}(1+\eta_i\mathrm i/j)$ is computed from $1\pm\mathrm i$ for a gain of one and
+$(1\pm\mathrm i)(1\pm\mathrm i/2)=\frac12\pm\frac32\mathrm i$ for a gain of two, with the sign $\eta_i$. The two cyclic
+orientations give every vertex one ball and the value $|1+\mathrm i|^4=4$ each. The two choice vectors with gains
+$(2,0,2,0)$ and $(0,2,0,2)$ give $(\frac12\pm\frac32\mathrm i)^2=-2\pm\frac32\mathrm i$, with sum $-4$. In the remaining
+$12$ choice vectors one vertex gains two balls and one gains none. If these two vertices are adjacent, which happens in
+$8$ choice vectors, the value is $2(\frac12\pm\frac32\mathrm i)=1\pm3\mathrm i$, four times with each sign. If they are
+opposite, which happens in $4$ choice vectors, the value is $(\frac12\pm\frac32\mathrm i)(1\mp\mathrm i)^2=3\mp\mathrm i$,
+twice with each sign. Hence $16A_1(\mathrm i)=8-4+8+12=24$.
+
+Suppose that for $b=(1,1,1,1)$ and for every $b'$ reachable from it in one step, the law of $x_\infty$ under $\Pp^f_{b'}$ is
+$\kappa_{b'}$. Let $\Psi$ be as in Lemma~\ref{lem:psi}, and $F_\eta$ as in the proof of Theorem~\ref{thm:seq} with $\theta=\eta\in K=K_+$. By the Markov property at time $1$ and
+Theorem~\ref{thm:seq},
+\[
+\mathbb E_{\Pp^f_b}\,e^{\mathrm i\eta\cdot\Psi(x_\infty)}=\mathbb E_{\Pp^f_b}\,F_\eta(B(1))=F_\eta(b)A_1(\mathrm i)=\tfrac32F_\eta(b),
+\]
+while $\kappa_b$ gives $F_\eta(b)=(\pi/\sinh\pi)^2\ne0$. This is a contradiction.
+\end{proof}
+
+The same enumeration with $X$ in place of $\mathrm i$ gives $A_1(X)=1-\frac{15}{32}X^2+\frac1{32}X^4$; the script
+\texttt{exact.py} computes it in exact rational arithmetic. Only $A_1(\mathrm i)$ is used above.
+
+Proposition~\ref{prop:square} does not say which of these vectors $b$ fails. Section~\ref{sec:num} indicates that
+$b=(1,1,1,1)$ already does, but Theorem~\ref{thm:graph}(b) cannot prove this at any $k$ for which $p_k$ can feasibly be
+enumerated. We have $\frac12\int|\rho-\rho_0|\ge\frac12\int|\rho_k-\rho_0|-\varepsilon_k$, and the numerical value of
+$\frac12\int|\rho_{32}-\rho_0|$ is $0.065$. Assuming that $\frac12\int|\rho_k-\rho_0|$ stays near this value, one would
+need $\varepsilon_k<0.065$, that is, $k\gtrsim1.9\cdot10^3$. But $p_{32}$ is already supported on $137{,}345$ count
+vectors, and the support grows roughly like $4k^3$.
+
+\begin{example}[A degenerate segment]\label{ex:path}
+For the path with edges $\{1,2\},\{2,3\},\{3,4\}$ the point $a=(0,\frac32,\frac32,0)$ lies in $NP$, and $t_-=t_+=0$.
+So $x_\infty=(0,\frac12,\frac12,0)$ almost surely~\cite[Example~6.2]{SPH}.
+\end{example}
+
+\section{A numerical illustration}\label{sec:num}
+
+This section is not used in the proofs. The scripts listed below compute $p_k$ exactly by~\eqref{eq:pk}, and the
+characteristic functions and moments of $\rho_k$ in the variable $z$ by Proposition~\ref{prop:fourier}. They simulate
+the urn and the sequential urn. We use the square of Example~\ref{ex:square} with initial counts $(1,1,1,1)$ and
+$(3,1,1,2)$, and the graph $K_{3,3}$ with unit counts. We also use the $2\times3$ grid with unit counts. It is not regular, and for it the point $a$ is not constant: it is
+$a=(\frac{3-\sqrt2}2,\frac12+\sqrt2,\frac{3-\sqrt2}2)$ on each row, so $t_\pm=\pm\frac{3-\sqrt2}2$. The reflection
+exchanging the two rows exchanges $U$ and $W$ and fixes $a$, so with unit counts the law of $t_\infty$ is symmetric
+about $0$.
+
+On the square with unit counts, the total variation distance between $\rho_k$ and $\rho_{32}$ is
+$0.065$, $0.025$, $0.012$, $0.0047$, $0.0014$ and $0.0003$
+for $k=0,1,2,4,8,16$. The distance to $\rho_{32}$ is only a proxy for the distance to $\rho$, since
+$\frac12\int|\rho_k-\rho|\le\frac12\int|\rho_k-\rho_{32}|+\varepsilon_{32}$ and $\varepsilon_{32}=0.49$. This proxy decays
+much faster than the bound $\varepsilon_k$, which is below $1$ only for $k\ge8$.
+Table~\ref{tab:sim} compares $z(t_\infty)$, estimated by $Z_n=\sum_i\eta_i\log B_i(n)$ at the end of long runs, with
+$\rho_k$ and $\rho_0$. The urn agrees with $\rho_k$ for large $k$, and the sequential urn agrees with $\rho_0$. The
+two laws are clearly different on all four graphs.
+
+\begin{table}[ht]
+\small\setlength{\tabcolsep}{3.5pt}
+\caption{The variable $z(t_\infty)$: the characteristic function at $u=1$, and Kolmogorov--Smirnov $p$-values. The urn
+and the sequential urn are simulated for $200{,}000$ runs of $n$ steps and $Z_n$ is recorded. The reference law is exact $\rho_k$ on the square, and on $K_{3,3}$
+and the grid it is $\rho_{64}$, estimated from $100{,}000$ runs of $64$ steps of the urn. The KS tests compare with
+$100{,}000$ samples of $\rho_{64}$ or of $\rho_0$. The standard error of each simulated characteristic function value
+is about $0.0016$.}\label{tab:sim}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrcccccc}
+\toprule
+graph, $B(0)$ & $n$ & urn & reference & sequential & $\rho_0$ & \multicolumn{2}{c}{KS $p$: urn vs} \\
+ & & & & & & $\rho_{64}$ & $\rho_0$\\
+\midrule
+square, $(1,1,1,1)$ & $4000$ & $0.1337$ & $0.1366$ ($\rho_{32}$) & $0.0719$ & $0.0740$ & $0.017$ & $3\cdot10^{-63}$\\
+square, $(3,1,1,2)$ & $4000$ & $0.199+0.096\mathrm i$ & $0.199+0.093\mathrm i$ ($\rho_{16}$) & $0.150+0.074\mathrm i$ & $0.148+0.074\mathrm i$ & $0.38$ & $9\cdot10^{-48}$\\
+$K_{3,3}$, unit & $2000$ & $0.0936$ & $0.0938$ ($\rho_{64}$) & $0.0220$ & $0.0201$ & $0.085$ & $10^{-232}$\\
+$2\times3$ grid, unit & $2000$ & $0.0628$ & $0.0600$ ($\rho_{64}$) & $0.0219$ & $0.0201$ & $0.77$ & $2\cdot10^{-101}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the sequential urn the KS $p$-values against $\rho_0$ are $0.012$, $0.12$, $0.75$ and $0.39$, in the order of
+Table~\ref{tab:sim}. Among these sixteen comparisons of a simulation with the law it should follow (eight KS tests and
+eight characteristic-function values), the smallest $p$-values are $0.012$ and $0.017$, both on the square with unit
+counts. The largest characteristic-function discrepancies are about $1.8$ standard errors ($0.1337$ against $0.1366$,
+same graph) and $1.75$ standard errors ($0.0628$ against $0.0600$ on the grid). With sixteen comparisons, this is
+consistent with chance. For the variance of $z(t_\infty)$ on the square with unit counts we use, over the simulated runs,
+the estimator $\mathbb E\sum_i\psi'(B_i(n))+\mathrm{Var}\sum_i\eta_i\psi(B_i(n))$, where $\psi$ is the digamma function.
+It is consistent for the variance of the law obtained by running the given urn for $n$ steps and then replacing the rest
+of the run by gamma variables, which is $\rho_n$ for the urn and $\rho_0$ for the sequential urn. Its first term is
+unbiased, and its second, a sample variance with divisor $R$ over $R$ runs, is unbiased up to the factor $(R-1)/R$. It gives $5.161$ for the
+urn, against $5.140$ under $\rho_{32}$, and $6.610$ for the sequential urn, against $2\pi^2/3=6.580$ under $\rho_0$. The
+standard errors are about $0.02$.
+
+The tail slopes of the computed densities are a consistency check of the computation, not a test of
+Theorem~\ref{thm:graph}(c). Every $\rho_k$ is a finite mixture of laws $\mathcal L(Z_c)$, all of whose components have $c\ge B(0)$, and in which
+the components with $c_{i^*}=B_{i^*}(0)$ for a minimizing $i^*\in U$ have positive weight (vertex $i^*$ may receive no
+ball in $k$ steps). So by Lemma~\ref{lem:tail} it has the left-tail exponent $\min_{i\in U}B_i(0)$ in the variable $z$. With unit counts on the
+square, the component in which neither vertex of $U$ has received a ball has two coordinates of $U$ with count $1$. Its
+left tail, which dominates, is of order $ue^{-u}$, so the predicted local slope of $\log\Pp[z<-u]$ is $-(1-1/u)$. At
+$u=20$ this is $-0.95$, and $\rho_{32}$ gives $-0.953$. With counts $(3,1,1,2)$ the minimum over $U$ is attained once,
+and $\rho_{16}$ gives slopes $-1.000$ at both ends at $u=20$.
+
+\section*{Code and data availability}
+The paper uses no data. The scripts that recompute every number in Section~\ref{sec:num} and the polynomial $A_1$ after
+Proposition~\ref{prop:square} are in the repository
+\begin{center}
+\url{https://github.com/yspennstate/graph-urn-simultaneous-limit-law}
+\end{center}
+with a README and their recorded outputs. The script \texttt{exact.py} computes $A_1$, $A_2$, the
+numbers of count vectors and the enumeration in the proof of Proposition~\ref{prop:square} in exact rational arithmetic.
+It also evaluates the relative entropy of Lemma~\ref{lem:onestep} on random count vectors. The script
+\texttt{law.py} computes $p_k$, the characteristic functions and moments of $\rho_k$, and the densities on the square.
+The script \texttt{sim.py} simulates the urn and the sequential urn. The scripts \texttt{polytope.py},
+\texttt{tail.py} and \texttt{replicate\_c4asym.py} compute the segments, the tail slopes and a replicate run. They need
+Python~3 with numpy, scipy and sympy, and each runs on one core in under five minutes.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. In November 2026 a Codex agent
+(OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:graph} and~\ref{thm:hyper} and their proofs,
+including Lemmas~\ref{lem:psi} and~\ref{lem:tail}. The same proposal contained the polynomials $A_k$ and their Fourier
+form (Proposition~\ref{prop:fourier}), the polynomial $A_1$ on the square and the test with ratio $\frac32$
+(Proposition~\ref{prop:square}), the path of Example~\ref{ex:path} and the cyclic-orientation coupling of
+Remark~\ref{rem:dependent}. It also contained a statement on conditional Gaussian fluctuations, which this paper does
+not include. One Claude agent (Claude Opus~5.5, Anthropic) verified the argument independently, step by step, and
+compared it with exact computations and simulations. In December 2026 Claude agents (Claude Opus~5.5, Anthropic),
+working in Claude Code, wrote the proofs out, including the hand enumeration in the proof of
+Proposition~\ref{prop:square}, and wrote the paper and its scripts. The urn is due to Bena\"im, Benjamini, Chen and
+Lima~\cite{BBCL}. Its convergence at linearity on graphs is due to them, to Chen and Lucas~\cite{CL} and to
+Lima~\cite{Lim}. The question addressed here, in the sense stated in Section~\ref{sec:intro}, is Lima's~\cite[Question~1]{Lim}. The hypergraph urn was
+introduced in~\cite[Section~9.2]{BBCL}. The incidence-matrix formulation, the Lyapunov
+function and the set $J$, which equals $P$ by~\cite[Remark~2.2]{SPH}, are due to Alves, Barros and Lima~\cite{ABL}.
+Almost sure convergence on hypergraphs is~\cite{SPH}. The charge martingales for the continuous-time graph model are due to M.~Holmes and
+V.~Kleptsyn (personal communication, as recorded in~\cite{Shm}), and the gamma-ratio martingale and the law under
+one-at-a-time updates are from~\cite{Shm}. The beta law of the classical urn is~\cite[Theorem~2.1]{Pem}. The author chose
+the line of problems and directed the work, and is responsible for every mathematical claim in the paper, for any
+remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{p{0.22\linewidth}p{0.7\linewidth}}
+\toprule
+$G$, $H=(V,E)$ & graph; hypergraph with vertex set $V=[m]$ and hyperedge set $E$\\
+$m$, $N$ & number of vertices (bins) and of edges or hyperedges\\
+$B(n)$, $B_I(n)$, $N_0$ & counts after $n$ steps, $\sum_{i\in I}B_i(n)$, initial number of balls\\
+$x(n)$, $x_\infty$ & proportions $B(n)/(N_0+nN)$, their limit\\
+$U$, $W$, $\eta$ & classes of a balanced bipartite graph; $\eta=\mathbf 1_U-\mathbf 1_W$\\
+$E_i$, $d_i$, $d$ & hyperedges containing $i$, their number, the maximum degree\\
+$\mathcal I(H)$, $v_I$ & incidence matrix; $\sum_{i\in I}v_i$\\
+$K$, $K_+$ & directions of possible limits; those vanishing outside $V_+$\\
+$\Delta^{m-1}$, $P$, $V_+$ & simplex; polytope of possible limits; vertices positive somewhere on $P$\\
+$\mathrm{relint}\,P$, $a^0$ & relative interior; a point of $P$ positive on $V_+$\\
+$\sigma_I$, $q_i$ & hyperedge sums of points of $P$; growth exponents of~\cite{SPH}\\
+$a$, $t_\pm$, $l_\pm$ & point of $NP$; endpoints~\eqref{eq:tpm}; number of coordinates vanishing at an endpoint\\
+$z$, $t_\infty$ & charge coordinate~\eqref{eq:z}; position of the limit on the segment\\
+$\xi_i$, $Z_c$, $g_c$ & independent $\mathrm{Gamma}(c_i,1)$ variables; $\sum_i\eta_i\log \xi_i$; its density\\
+$p_k$, $w_c(g)$ & law of $B(k)$; probability of the increment $g$ in one step from counts $c$\\
+$\rho_k$, $\rho$ & approximating densities~\eqref{eq:rhok}; density of $t_\infty$\\
+$C$, $\varepsilon_k$ & constant and error bound~\eqref{eq:eps}\\
+$\ell(y)$, $\Psi$, $\Pi_{K_+}$ & logarithms on $V_+$; the map $\Pi_{K_+}\ell$; orthogonal projection\\
+$\kappa_c$, $\lambda_k$, $\lambda_\infty$ & law of the sequential limit; mixtures $\sum_cp_k(c)\kappa_c$; law of $x_\infty$\\
+$\|\cdot\|_{\mathrm{TV}}$ & total variation distance\\
+$\omega$, $\Omega_1$ & choice vector; set of choice vectors\\
+$\mu_b$, $\nu_b$ & law of one step of the urn and of the sequential urn from counts $b$\\
+$I_s$, $h^{(s)}$ & ordering of $E$; balls received earlier in the step\\
+$\Pp^f$, $\mathbb Q$, $\Pp^{(k)}$ & laws of the urn, the sequential urn, and $k$ steps of the urn followed by the sequential urn\\
+$\mathcal F_n$, $\mathcal F_\infty$ & $\sigma$-algebras of the first $n$ choices and of all choices\\
+$D(\mu\|\nu)$ & relative entropy\\
+$\varsigma$, $J$, $S$, $p_i$, $\tilde p_i$, $h_i$, $\bar h$, $\alpha_i$, $\bar\alpha$ & quantities in the proof of Lemma~\ref{lem:onestep}\\
+$\beta$, $R$, $\chi$, $\phi_\gamma$, $c_\gamma$ & bound on likelihood ratios; one-step ratio; functions and constants of Lemma~\ref{lem:moments}\\
+$R_n$, $L_M$, $L$, $\Upsilon_\gamma$ & likelihood ratios and their moment bound in Proposition~\ref{prop:compare}\\
+$\Phi$, $x^*$, $\zeta$ & function, minimizer and target in Lemma~\ref{lem:psi}\\
+$F_\theta$, $\theta$ & gamma-ratio martingale; vector of $K_+$\\
+$c_U$, $\mathcal E_\delta$, $e$ & minimum count on $U$; endpoint event; endpoint exponent\\
+$A_k(X)$ & polynomial of Proposition~\ref{prop:fourier}\\
+$\mathcal A$ & an event, or a Borel set in the definition of $\|\cdot\|_{\mathrm{TV}}$\\
+$\psi$ & the digamma function (Section~\ref{sec:num})\\
+$g_i$ & gains in one step in Proposition~\ref{prop:square}\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{ABL} P.~Alves, M.~Barros and Y.~Lima, \emph{P\'olya urns on hypergraphs}, Nonlinearity \textbf{38} (2025),
+075004, \url{https://doi.org/10.1088/1361-6544/addbbc}; \arxiv{2310.00159v2}, 21 May 2025. Theorem, lemma and section
+numbers refer to the arXiv version.
+\bibitem{BBCL} M.~Bena\"im, I.~Benjamini, J.~Chen and Y.~Lima, \emph{A generalized P\'olya's urn with graph based
+interactions}, Random Structures Algorithms \textbf{46} (2015), no.~4, 614--634; \arxiv{1211.1247}.
+\bibitem{CL} J.~Chen and C.~Lucas, \emph{A generalized P\'olya's urn with graph based interactions: convergence at
+linearity}, Electron. Commun. Probab. \textbf{19} (2014), 1--13; \arxiv{1306.5465}.
+\bibitem{Lim} Y.~Lima, \emph{Graph-based P\'olya's urn: completion of the linear case}, Stoch. Dyn. \textbf{16}
+(2016), no.~2, 1660007; \arxiv{1409.7826}.
+\bibitem{Pem} R.~Pemantle, \emph{A survey of random processes with reinforcement}, Probab. Surv. \textbf{4} (2007),
+1--79, \url{https://doi.org/10.1214/07-PS094}.
+\bibitem{SPH} Y.~Shmalo, \emph{P\'olya urns on finite hypergraphs converge almost surely}, Zenodo, 2026,
+\url{https://doi.org/10.5281/zenodo.24853242}.
+\bibitem{Shm} Y.~Shmalo, \emph{Conserved charges in linearly reinforced graph urns}, Zenodo, 2026,
+\url{https://doi.org/10.5281/zenodo.24384466}; source at
+\url{https://github.com/yspennstate/graph-urn-conserved-charges}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,27 @@
+== c4asym: C4=K22 K=(3, 1, 1, 2), R=200000 runs, n=4000 rounds; exact rho_N available for N<=16
+   sim times: frozen 20s, sequential 18s
+   rho_64 CF (Rao-Blackwellised, 100000 frozen runs of 64 rounds): +0.8869  +0.6326  +0.2010
+   empirical CF (s.e. ~0.0016) at u=[np.float64(0.25), np.float64(0.5), np.float64(1.0)]
+     frozen sim  Z_n   : +0.8865+0.1057i  +0.6310+0.1504i  +0.1986+0.0957i
+     frozen sim  Z_n/4 : +0.8869+0.1057i  +0.6314+0.1504i  +0.1990+0.0959i
+     sequential  Z_n   : +0.8688+0.1085i  +0.5830+0.1454i  +0.1499+0.0737i
+     exact rho_0       : +0.8686+0.1086i  +0.5824+0.1456i  +0.1480+0.0740i
+     exact rho_1       : +0.8784+0.1067i  +0.6089+0.1479i  +0.1752+0.0850i
+     exact rho_2       : +0.8820+0.1060i  +0.6187+0.1485i  +0.1865+0.0889i
+     exact rho_4       : +0.8846+0.1055i  +0.6259+0.1488i  +0.1946+0.0915i
+     exact rho_8       : +0.8859+0.1052i  +0.6296+0.1489i  +0.1983+0.0927i
+     exact rho_16      : +0.8865+0.1050i  +0.6309+0.1490i  +0.1993+0.0931i
+   Var (digamma/trigamma estimator): frozen sim 3.6977; sequential sim 4.3282; plain sample Var(Z_n): frozen 3.6910, sequential 4.3203
+   Var: frozen sim Var(Z_n)+E s_n^2 = 3.6927 (s_n^2~0.0017); sequential sim 4.3222; exact rho_0 4.3297, rho_16 3.6964
+   mean: frozen sim +0.4769, seq sim +0.4997, exact rho_0 +0.5000, rho_16 +0.4746  (s.e. ~0.0043)
+   two-sample KS distances (D, p-value):
+     vs rho_0  : frozen sim D=0.0286 p=9.3e-48   | sequential sim D=0.0046 p=0.12
+     vs rho_1  : frozen sim D=0.0114 p=6.7e-08   | sequential sim D=0.0147 p=6.3e-13
+     vs rho_2  : frozen sim D=0.0080 p=0.00041   | sequential sim D=0.0178 p=9.1e-19
+     vs rho_64 : frozen sim D=0.0035 p=0.38   | sequential sim D=0.0244 p=8.2e-35
+     frozen sim vs sequential sim: D=0.0248 p=4.5e-54
+   left/right tails P(Z<-u), P(Z>u):  frozen sim | rho_64 samples | rho_0
+     u=2: 0.0891 0.1967 | 0.0875 0.1977 | 0.1045 0.2247
+     u=4: 0.0131 0.0350 | 0.0123 0.0352 | 0.0172 0.0465
+     u=6: 0.0017 0.0050 | 0.0016 0.0055 | 0.0023 0.0078
+   total 39s

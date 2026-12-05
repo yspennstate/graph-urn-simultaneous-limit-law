@@ -1,0 +1,25 @@
+== k33: K33 K=(1, 1, 1, 1, 1, 1), R=200000 runs, n=2000 rounds; exact rho_N available for N<=3
+   sim times: frozen 35s, sequential 26s
+   rho_64 CF (Rao-Blackwellised, 100000 frozen runs of 64 rounds): +0.8309  +0.4966  +0.0938
+   empirical CF (s.e. ~0.0016) at u=[np.float64(0.25), np.float64(0.5), np.float64(1.0)]
+     frozen sim  Z_n   : +0.8334-0.0004i  +0.5024+0.0008i  +0.0936+0.0020i
+     frozen sim  Z_n/4 : +0.8338-0.0004i  +0.5029+0.0008i  +0.0939+0.0022i
+     sequential  Z_n   : +0.7393+0.0008i  +0.3190+0.0009i  +0.0220-0.0003i
+     exact rho_0       : +0.7391+0.0000i  +0.3180+0.0000i  +0.0201+0.0000i
+     exact rho_1       : +0.8077+0.0000i  +0.4464-0.0000i  +0.0646+0.0000i
+     exact rho_2       : +0.8209+0.0000i  +0.4753-0.0000i  +0.0806-0.0000i
+     exact rho_3       : +0.8257+0.0000i  +0.4858+0.0000i  +0.0868-0.0000i
+   Var (digamma/trigamma estimator): frozen sim 5.9703; sequential sim 9.8752; plain sample Var(Z_n): frozen 5.9612, sequential 9.8562
+   Var: frozen sim Var(Z_n)+E s_n^2 = 5.9639 (s_n^2~0.0027); sequential sim 9.8599; exact rho_0 9.8696, rho_3 6.2703
+   mean: frozen sim -0.0040, seq sim +0.0039, exact rho_0 -0.0000, rho_3 +0.0000  (s.e. ~0.0055)
+   two-sample KS distances (D, p-value):
+     vs rho_0  : frozen sim D=0.0633 p=9.5e-233   | sequential sim D=0.0026 p=0.75
+     vs rho_1  : frozen sim D=0.0209 p=9.4e-26   | sequential sim D=0.0455 p=1.5e-120
+     vs rho_2  : frozen sim D=0.0136 p=3.3e-11   | sequential sim D=0.0552 p=3.9e-177
+     vs rho_64 : frozen sim D=0.0049 p=0.085   | sequential sim D=0.0610 p=9e-216
+     frozen sim vs sequential sim: D=0.0642 p=0
+   left/right tails P(Z<-u), P(Z>u):  frozen sim | rho_64 samples | rho_0
+     u=2: 0.1930 0.1925 | 0.1945 0.1936 | 0.2525 0.2526
+     u=4: 0.0496 0.0483 | 0.0499 0.0512 | 0.0950 0.0973
+     u=6: 0.0103 0.0099 | 0.0102 0.0102 | 0.0281 0.0297
+   total 62s

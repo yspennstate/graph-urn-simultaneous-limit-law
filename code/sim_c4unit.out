@@ -1,0 +1,28 @@
+== c4unit: C4=K22 K=(1, 1, 1, 1), R=200000 runs, n=4000 rounds; exact rho_N available for N<=32
+   sim times: frozen 20s, sequential 17s
+   rho_64 CF (Rao-Blackwellised, 100000 frozen runs of 64 rounds): +0.8541  +0.5526  +0.1376
+   empirical CF (s.e. ~0.0016) at u=[np.float64(0.25), np.float64(0.5), np.float64(1.0)]
+     frozen sim  Z_n   : +0.8544+0.0001i  +0.5530-0.0001i  +0.1337+0.0007i
+     frozen sim  Z_n/4 : +0.8548+0.0000i  +0.5531-0.0001i  +0.1342+0.0006i
+     sequential  Z_n   : +0.8168-0.0016i  +0.4638-0.0023i  +0.0719-0.0013i
+     exact rho_0       : +0.8175+0.0000i  +0.4659+0.0000i  +0.0740+0.0000i
+     exact rho_1       : +0.8415-0.0000i  +0.5214-0.0000i  +0.1110+0.0000i
+     exact rho_2       : +0.8479-0.0000i  +0.5372+0.0000i  +0.1243+0.0000i
+     exact rho_4       : +0.8519-0.0000i  +0.5470+0.0000i  +0.1326-0.0000i
+     exact rho_8       : +0.8537+0.0000i  +0.5515-0.0000i  +0.1358+0.0000i
+     exact rho_16      : +0.8544+0.0000i  +0.5530-0.0000i  +0.1366+0.0000i
+     exact rho_32      : +0.8546-0.0000i  +0.5534+0.0000i  +0.1366+0.0000i
+   Var (digamma/trigamma estimator): frozen sim 5.1608; sequential sim 6.6101; plain sample Var(Z_n): frozen 5.1506, sequential 6.5953
+   Var: frozen sim Var(Z_n)+E s_n^2 = 5.1526 (s_n^2~0.0020); sequential sim 6.5978; exact rho_0 6.5797, rho_32 5.1403
+   mean: frozen sim +0.0004, seq sim -0.0074, exact rho_0 +0.0000, rho_32 +0.0000  (s.e. ~0.0051)
+   two-sample KS distances (D, p-value):
+     vs rho_0  : frozen sim D=0.0329 p=3e-63   | sequential sim D=0.0062 p=0.012
+     vs rho_1  : frozen sim D=0.0119 p=1.1e-08   | sequential sim D=0.0237 p=5.5e-33
+     vs rho_2  : frozen sim D=0.0073 p=0.0017   | sequential sim D=0.0296 p=5e-51
+     vs rho_64 : frozen sim D=0.0060 p=0.017   | sequential sim D=0.0368 p=6.7e-79
+     frozen sim vs sequential sim: D=0.0346 p=2.3e-104
+   left/right tails P(Z<-u), P(Z>u):  frozen sim | rho_64 samples | rho_0
+     u=2: 0.1734 0.1733 | 0.1709 0.1746 | 0.2031 0.2059
+     u=4: 0.0390 0.0393 | 0.0395 0.0404 | 0.0563 0.0578
+     u=6: 0.0072 0.0074 | 0.0077 0.0077 | 0.0124 0.0125
+   total 39s

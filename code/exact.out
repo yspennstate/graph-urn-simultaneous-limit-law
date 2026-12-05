@@ -1,0 +1,29 @@
+C4 unit seeds: #states after rounds 0..3: [1, 15, 65, 175]
+A_1(v) = v**4/32 - 15*v**2/32 + 1
+claimed  1 - 15/32 v^2 + 1/32 v^4 ; match: True
+A_2(v) = 4621*v**8/265420800 - 4421*v**6/1769472 + 7675663*v**4/88473600 - 7828463*v**2/13271040 + 1
+A_N(i) = E_f F_sigma(b(N))/F_sigma(K): [3/2, 22284241/13271040, 92455913827847/52672757760000]
+  gain (0, 1, 1, 2) x 1  value at v=i: 1 - 3*I
+  gain (0, 1, 2, 1) x 1  value at v=i: 3 - I
+  gain (0, 2, 0, 2) x 1  value at v=i: -2 - 3*I/2
+  gain (0, 2, 1, 1) x 1  value at v=i: 1 - 3*I
+  gain (1, 0, 1, 2) x 1  value at v=i: 3 + I
+  gain (1, 0, 2, 1) x 1  value at v=i: 1 + 3*I
+  gain (1, 1, 0, 2) x 1  value at v=i: 1 - 3*I
+  gain (1, 1, 1, 1) x 2  value at v=i: 4
+  gain (1, 1, 2, 0) x 1  value at v=i: 1 + 3*I
+  gain (1, 2, 0, 1) x 1  value at v=i: 1 - 3*I
+  gain (1, 2, 1, 0) x 1  value at v=i: 3 + I
+  gain (2, 0, 1, 1) x 1  value at v=i: 1 + 3*I
+  gain (2, 0, 2, 0) x 1  value at v=i: -2 + 3*I/2
+  gain (2, 1, 0, 1) x 1  value at v=i: 3 - I
+  gain (2, 1, 1, 0) x 1  value at v=i: 1 + 3*I
+  sum of the 16 values: 24  -> A_1(i) = 3/2
+sequential one round: A(i) = 1 (expected 1)
+sequential A(v) identically: 1
+single edge K= (1, 1) A_1(v)= 1  A_2(v)= 1
+single edge K= (2, 3) A_1(v)= 1  A_2(v)= 1
+single edge K= (5, 1) A_1(v)= 1  A_2(v)= 1
+C4=K22: m=4 d=2 C=8; max over 300 states of KL*(n+1)^2/C = 0.0256 (claim: <=1)
+K33: m=9 d=3 C=72; max over 300 states of KL*(n+1)^2/C = 0.0079 (claim: <=1)
+domino: m=7 d=3 C=56; max over 300 states of KL*(n+1)^2/C = 0.0053 (claim: <=1)

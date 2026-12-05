@@ -1,0 +1,12 @@
+dens_C4_K22_1111.npz N32
+  u= 4: dlogP(Z<-u)/du=+0.799  dlogP(Z>u)/du=+0.801   (log P/u: -0.804, -0.816)
+  u= 8: dlogP(Z<-u)/du=+0.891  dlogP(Z>u)/du=+0.891   (log P/u: -0.830, -0.837)
+  u=12: dlogP(Z<-u)/du=+0.924  dlogP(Z>u)/du=+0.924   (log P/u: -0.857, -0.861)
+  u=16: dlogP(Z<-u)/du=+0.942  dlogP(Z>u)/du=+0.942   (log P/u: -0.876, -0.879)
+  u=20: dlogP(Z<-u)/du=+0.953  dlogP(Z>u)/du=+0.953   (log P/u: -0.890, -0.893)
+dens_C4_K22_3112.npz N16
+  u= 4: dlogP(Z<-u)/du=+0.992  dlogP(Z>u)/du=+0.937   (log P/u: -1.078, -0.844)
+  u= 8: dlogP(Z<-u)/du=+1.000  dlogP(Z>u)/du=+0.998   (log P/u: -1.039, -0.914)
+  u=12: dlogP(Z<-u)/du=+1.000  dlogP(Z>u)/du=+1.000   (log P/u: -1.026, -0.943)
+  u=16: dlogP(Z<-u)/du=+1.000  dlogP(Z>u)/du=+1.000   (log P/u: -1.020, -0.957)
+  u=20: dlogP(Z<-u)/du=+1.000  dlogP(Z>u)/du=+1.000   (log P/u: -1.016, -0.966)

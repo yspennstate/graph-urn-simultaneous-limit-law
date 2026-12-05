@@ -1,0 +1,27 @@
+== domino: domino K=(1, 1, 1, 1, 1, 1), R=200000 runs, n=2000 rounds; exact rho_N available for N<=5
+   sim times: frozen 25s, sequential 19s
+   rho_64 CF (Rao-Blackwellised, 100000 frozen runs of 64 rounds): +0.8031  +0.4372  +0.0600
+   empirical CF (s.e. ~0.0016) at u=[np.float64(0.25), np.float64(0.5), np.float64(1.0)]
+     frozen sim  Z_n   : +0.8040-0.0009i  +0.4391-0.0005i  +0.0628+0.0003i
+     frozen sim  Z_n/4 : +0.8051-0.0009i  +0.4401-0.0006i  +0.0635+0.0000i
+     sequential  Z_n   : +0.7391-0.0011i  +0.3171+0.0002i  +0.0219+0.0013i
+     exact rho_0       : +0.7391+0.0000i  +0.3180+0.0000i  +0.0201+0.0000i
+     exact rho_1       : +0.7844+0.0000i  +0.3999+0.0000i  +0.0452+0.0000i
+     exact rho_2       : +0.7944+0.0000i  +0.4202-0.0000i  +0.0542-0.0000i
+     exact rho_3       : +0.7981+0.0000i  +0.4279-0.0000i  +0.0578-0.0000i
+     exact rho_4       : +0.7999+0.0000i  +0.4316+0.0000i  +0.0594-0.0000i
+     exact rho_5       : +0.8009-0.0000i  +0.4336+0.0000i  +0.0602+0.0000i
+   Var (digamma/trigamma estimator): frozen sim 7.1619; sequential sim 9.8974; plain sample Var(Z_n): frozen 7.1330, sequential 9.8502
+   Var: frozen sim Var(Z_n)+E s_n^2 = 7.1391 (s_n^2~0.0061); sequential sim 9.8581; exact rho_0 9.8696, rho_5 7.2666
+   mean: frozen sim -0.0055, seq sim -0.0062, exact rho_0 +0.0000, rho_5 -0.0000  (s.e. ~0.0060)
+   two-sample KS distances (D, p-value):
+     vs rho_0  : frozen sim D=0.0417 p=2.3e-101   | sequential sim D=0.0035 p=0.39
+     vs rho_1  : frozen sim D=0.0161 p=1.9e-15   | sequential sim D=0.0294 p=1.8e-50
+     vs rho_2  : frozen sim D=0.0075 p=0.001   | sequential sim D=0.0358 p=1.2e-74
+     vs rho_64 : frozen sim D=0.0026 p=0.77   | sequential sim D=0.0423 p=7.2e-104
+     frozen sim vs sequential sim: D=0.0426 p=6.6e-158
+   left/right tails P(Z<-u), P(Z>u):  frozen sim | rho_64 samples | rho_0
+     u=2: 0.2146 0.2139 | 0.2149 0.2154 | 0.2534 0.2539
+     u=4: 0.0646 0.0638 | 0.0635 0.0655 | 0.0961 0.0973
+     u=6: 0.0153 0.0152 | 0.0149 0.0161 | 0.0291 0.0293
+   total 46s

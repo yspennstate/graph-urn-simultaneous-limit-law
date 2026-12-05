@@ -1,0 +1,6 @@
+batch 0: mean +0.4748  var 3.6727
+batch 1: mean +0.4813  var 3.6831
+batch 2: mean +0.4685  var 3.7023
+batch 3: mean +0.4719  var 3.6446
+pooled frozen mean +0.4741 +- 0.0027 (batch s.e.); pooled var 3.6757
+rho_64 (RB, 200000 runs): mean +0.4661 +- 0.0042; var 3.6706
