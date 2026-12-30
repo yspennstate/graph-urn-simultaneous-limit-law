@@ -1,5 +1,7 @@
 # The law of the limit of the graph-based Pólya urn on balanced bipartite graphs
 
+Paper: [main.pdf](main.pdf)
+
 Yitzchak Shmalo, December 2026.
 
 DOI: https://doi.org/10.5281/zenodo.24856785
